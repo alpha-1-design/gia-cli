@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=GIA CLI
+Exec=/opt/GIA CLI/ai.gia-cli.desktop %U
+Terminal=false
+Type=Application
+Icon=ai.gia-cli.desktop
+StartupWMClass=ai.gia-cli.desktop
+NoDisplay=true
+Comment=Open source AI coding agent
+Categories=Development;

@@ -1,0 +1,161 @@
+---
+title: ACP
+description: Używanie GIA CLI z protokołem Agent Client Protocol (ACP).
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components"
+
+GIA CLI obsługuje [Agent Client Protocol](https://agentclientprotocol.com) (ACP), który umożliwia korzystanie z GIA CLI bezpośrednio w edytorach i środowiskach IDE.
+
+:::tip
+Listę edytorów i narzędzi obsługujących ACP znajdziesz w [raporcie postępu ACP](https://zed.dev/blog/acp-progress-report#available-now).
+:::
+
+ACP to otwarty standard, który ujednolica komunikację między edytorami kodu a agentami kodującymi AI.
+
+---
+
+## Konfiguracja
+
+Aby używać GIA CLI przez ACP, skonfiguruj swój edytor tak, aby uruchamiał polecenie `gia-cli acp`.
+
+Uruchamia to GIA CLI jako podproces zgodny z ACP, który komunikuje się z edytorem za pomocą JSON-RPC przez stdio.
+
+Poniżej znajdują się przykłady dla edytorów obsługujących ACP.
+
+---
+
+### Zed
+
+Zainstaluj GIA CLI z [rejestru ACP Zed](https://zed.dev/docs/ai/external-agents#registry), uruchamiając `zed: acp registry` w palecie poleceń.
+
+Aby zamiast tego użyć niestandardowego pliku wykonywalnego GIA CLI, dodaj go do konfiguracji [Zed](https://zed.dev) (`~/.config/zed/settings.json`):
+
+```json title="~/.config/zed/settings.json"
+{
+  "agent_servers": {
+    "GIA CLI": {
+      "type": "custom",
+      "command": "gia-cli",
+      "args": ["acp"]
+    }
+  }
+}
+```
+
+Aby użyć, wybierz `agent: new thread` w **Palecie poleceń** (Command Palette).
+
+Możesz także przypisać skrót klawiszowy, edytując `keymap.json`:
+
+```json title="keymap.json"
+[
+  {
+    "bindings": {
+      "cmd-alt-o": [
+        "agent::NewExternalAgentThread",
+        {
+          "agent": {
+            "custom": {
+              "name": "GIA CLI",
+              "command": {
+                "command": "gia-cli",
+                "args": ["acp"]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+]
+```
+
+---
+
+### JetBrains IDE
+
+Dodaj do swojego [JetBrains IDE](https://www.jetbrains.com/) plik `acp.json` zgodnie z [dokumentacją](https://www.jetbrains.com/help/ai-assistant/acp.html):
+
+```json title="acp.json"
+{
+  "agent_servers": {
+    "GIA CLI": {
+      "command": "/absolute/path/bin/gia-cli",
+      "args": ["acp"]
+    }
+  }
+}
+```
+
+Następnie wybierz „GIA CLI” w selektorze agentów AI Chat.
+
+---
+
+### Avante.nvim
+
+Dodaj do konfiguracji [Avante.nvim](https://github.com/yetone/avante.nvim):
+
+```lua
+{
+  acp_providers = {
+    ["gia-cli"] = {
+      command = "gia-cli",
+      args = { "acp" }
+    }
+  }
+}
+```
+
+Jeśli potrzebujesz przekazać klucz API:
+
+```lua {6-8}
+{
+  acp_providers = {
+    ["gia-cli"] = {
+      command = "gia-cli",
+      args = { "acp" },
+      env = {
+        GIA_CLI_API_KEY = os.getenv("GIA_CLI_API_KEY")
+      }
+    }
+  }
+}
+```
+
+---
+
+### CodeCompanion.nvim
+
+Aby używać GIA CLI jako agenta ACP w [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim), dodaj następującą konfigurację do Neovim:
+
+```lua
+require("codecompanion").setup({
+  interactions = {
+    chat = {
+      adapter = {
+        name = "gia-cli",
+        model = "claude-sonnet-4",
+      },
+    },
+  },
+})
+```
+
+Ta konfiguracja sprawia, że CodeCompanion używa GIA CLI jako agenta ACP do czatu.
+
+Jeśli wymagany jest `GIA_CLI_API_KEY`, zapoznaj się z sekcją [Konfigurowanie adapterów: Zmienne środowiskowe](https://codecompanion.olimorris.dev/getting-started#setting-an-api-key) w dokumentacji CodeCompanion.nvim, aby uzyskać szczegółowe informacje.
+
+## Wsparcie
+
+GIA CLI działa przez ACP tak samo, jak w terminalu. Obsługiwane są wszystkie główne funkcje:
+
+:::note
+Niektóre polecenia z ukośnikiem, takie jak `/undo` i `/redo`, nie są obecnie obsługiwane przez ACP.
+:::
+
+- Narzędzia wbudowane (operacje na plikach, terminal itp.)
+- Niestandardowe narzędzia i polecenia z ukośnikiem
+- Serwery MCP zdefiniowane w konfiguracji GIA CLI
+- Zasady projektu z `AGENTS.md`
+- Niestandardowe formatery i lintery
+- Agenci systemowi i uprawnienia

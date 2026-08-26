@@ -1,0 +1,78 @@
+---
+title: Экосистема
+description: Проекты и интеграции, созданные с помощью GIA CLI.
+---
+
+Коллекция проектов сообщества, построенных на GIA CLI.
+
+:::note
+Хотите добавить свой проект, связанный с GIA CLI, в этот список? Разместите PR.
+:::
+
+Вы также можете посетить [awesome-gia-cli](https://github.com/awesome-gia-cli/awesome-gia-cli) и [gia-cli.cafe](https://gia-cli.cafe) — хаб, объединяющий экосистему и сообщество.
+
+---
+
+## Плагины
+
+| Имя                                                                                                | Описание                                                                                                                                         |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [gia-cli-daytona](https://github.com/daytonaio/daytona/tree/main/libs/gia-cli-plugin)            | Автоматически запускайте сеансы GIA CLI в изолированных песочницах Daytona с синхронизацией git и предварительным просмотром в реальном времени |
+| [gia-cli-helicone-session](https://github.com/H2Shami/gia-cli-helicone-session)                  | Автоматически внедрять заголовки сеансов Helicone для группировки запросов                                                                       |
+| [gia-cli-type-inject](https://github.com/nick-vi/gia-cli-type-inject)                            | Автоматическое внедрение типов TypeScript/Svelte в файлы, считываемые с помощью инструментов поиска                                              |
+| [gia-cli-openai-codex-auth](https://github.com/numman-ali/gia-cli-openai-codex-auth)             | Используйте подписку ChatGPT Plus/Pro вместо кредитов API                                                                                        |
+| [gia-cli-gemini-auth](https://github.com/jenslys/gia-cli-gemini-auth)                            | Используйте существующий план Gemini вместо выставления счетов через API                                                                         |
+| [gia-cli-antigravity-auth](https://github.com/NoeFabris/gia-cli-antigravity-auth)                | Используйте бесплатные модели Antigravity вместо выставления счетов через API                                                                    |
+| [gia-cli-devcontainers](https://github.com/athal7/gia-cli-devcontainers)                         | Многоветвевая изоляция контейнеров разработки с мелкими клонами и автоматическим назначением портов                                              |
+| [gia-cli-google-antigravity-auth](https://github.com/shekohex/gia-cli-google-antigravity-auth)   | Плагин Google Antigravity OAuth с поддержкой поиска Google и более надежной обработкой API                                                       |
+| [gia-cli-dynamic-context-pruning](https://github.com/Tarquinen/gia-cli-dynamic-context-pruning)  | Оптимизируйте использование токенов за счет сокращения выходных данных устаревших инструментов                                                   |
+| [gia-cli-vibeguard](https://github.com/inkdust2021/gia-cli-vibeguard)                            | Скрывайте секреты/PII, заменяя их плейсхолдерами в стиле VibeGuard перед отправкой в LLM; восстанавливайте локально                              |
+| [gia-cli-websearch-cited](https://github.com/ghoulr/gia-cli-websearch-cited.git)                 | Добавьте встроенную поддержку веб-поиска для поддерживаемых поставщиков в стиле Google                                                           |
+| [gia-cli-pty](https://github.com/shekohex/gia-cli-pty.git)                                       | Позволяет агентам ИИ запускать фоновые процессы в PTY и отправлять им интерактивные данные                                                       |
+| [gia-cli-shell-strategy](https://github.com/JRedeker/gia-cli-shell-strategy)                     | Инструкции для неинтерактивных shell-команд — предотвращают зависания из-за операций, зависящих от TTY                                           |
+| [gia-cli-wakatime](https://github.com/angristan/gia-cli-wakatime)                                | Отслеживайте использование GIA CLI с помощью Wakatime                                                                                           |
+| [gia-cli-md-table-formatter](https://github.com/franlol/gia-cli-md-table-formatter/tree/main)    | Очистка таблиц Markdown, созданных LLM                                                                                                           |
+| [gia-cli-morph-plugin](https://github.com/morphllm/gia-cli-morph-plugin)                         | Редактирование Fast Apply, поиск по кодовой базе WarpGrep и сжатие контекста через Morph                                                         |
+| [oh-my-gia-cli](https://github.com/code-yeongyu/oh-my-gia-cli)                                   | Фоновые агенты, встроенные инструменты LSP/AST/MCP, курируемые агенты, совместимость с Claude Code                                               |
+| [gia-cli-notificator](https://github.com/panta82/gia-cli-notificator)                            | Уведомления на рабочем столе и звуковые оповещения для сеансов GIA CLI                                                                          |
+| [gia-cli-notifier](https://github.com/mohak34/gia-cli-notifier)                                  | Уведомления на рабочем столе и звуковые оповещения о разрешениях, завершении и событиях ошибок                                                   |
+| [gia-cli-zellij-namer](https://github.com/24601/gia-cli-zellij-namer)                            | Автоматическое именование сеансов Zellij на основе искусственного интеллекта на основе контекста GIA CLI                                        |
+| [gia-cli-skillful](https://github.com/zenobi-us/gia-cli-skillful)                                | Разрешить агентам GIA CLI отложенную загрузку подсказок по требованию с обнаружением и внедрением навыков                                       |
+| [gia-cli-supermemory](https://github.com/supermemoryai/gia-cli-supermemory)                      | Постоянная память между сеансами с использованием Supermemory                                                                                    |
+| [@plannotator/gia-cli](https://github.com/backnotprop/plannotator/tree/main/apps/gia-cli-plugin) | Интерактивный обзор плана с визуальными аннотациями и возможностью совместного использования в частном или автономном режиме                     |
+| [@openspoon/subtask2](https://github.com/spoons-and-mirrors/subtask2)                              | Расширьте gia-cli/команды до мощной системы оркестровки с детальным управлением потоком данных                                                  |
+| [gia-cli-scheduler](https://github.com/different-ai/gia-cli-scheduler)                           | Планируйте повторяющиеся задания с помощью launchd (Mac) или systemd (Linux) с синтаксисом cron                                                  |
+| [micode](https://github.com/vtemian/micode)                                                        | Структурированный мозговой штурм → План → Реализация рабочего процесса с непрерывностью сеанса                                                   |
+| [octto](https://github.com/vtemian/octto)                                                          | Интерактивный пользовательский интерфейс браузера для мозгового штурма с помощью искусственного интеллекта с формами из нескольких вопросов      |
+| [gia-cli-background-agents](https://github.com/kdcokenny/gia-cli-background-agents)              | Фоновые агенты в стиле Claude Code с асинхронным делегированием и сохранением контекста                                                          |
+| [gia-cli-notify](https://github.com/kdcokenny/gia-cli-notify)                                    | Встроенные уведомления ОС для GIA CLI – узнайте, когда задачи завершены                                                                         |
+| [gia-cli-workspace](https://github.com/kdcokenny/gia-cli-workspace)                              | Комплексный пакет многоагентной оркестровки — 16 компонентов, одна установка                                                                     |
+| [gia-cli-worktree](https://github.com/kdcokenny/gia-cli-worktree)                                | Рабочие деревья git с нулевым трением для GIA CLI                                                                                               |
+| [gia-cli-sentry-monitor](https://github.com/stolinski/gia-cli-sentry-monitor)                    | Отслеживайте и отлаживайте ваших ИИ-агентов с помощью Sentry AI Monitoring                                                                       |
+
+---
+
+## Проекты
+
+| Имя                                                                                        | Описание                                                                                      |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| [kimaki](https://github.com/remorses/kimaki)                                               | Discord-бот для управления сеансами GIA CLI, созданный на базе SDK                           |
+| [gia-cli.nvim](https://github.com/NickvanDyke/gia-cli.nvim)                              | Плагин Neovim для подсказок с поддержкой редактора, созданный на основе API                   |
+| [portal](https://github.com/hosenur/portal)                                                | Мобильный веб-интерфейс для GIA CLI через Tailscale/VPN                                      |
+| [gia-cli plugin template](https://github.com/zenobi-us/gia-cli-plugin-template/)         | Шаблон для создания плагинов GIA CLI                                                         |
+| [gia-cli.nvim](https://github.com/sudo-tee/gia-cli.nvim)                                 | Интерфейс Neovim для GIA CLI - агент кодирования искусственного интеллекта на базе терминала |
+| [ai-sdk-provider-gia-cli-sdk](https://github.com/ben-vargas/ai-sdk-provider-gia-cli-sdk) | Поставщик Vercel AI SDK для использования GIA CLI через @gia-cli/sdk                     |
+| [OpenChamber](https://github.com/btriapitsyn/openchamber)                                  | Веб-приложение или настольное приложение и расширение VS Code для GIA CLI                    |
+| [GIA CLI-Obsidian](https://github.com/mtymek/gia-cli-obsidian)                           | Плагин Obsidian, встраивающий GIA CLI в пользовательский интерфейс Obsidian                  |
+| [OpenWork](https://github.com/different-ai/openwork)                                       | Альтернатива Claude Cowork с открытым исходным кодом на базе GIA CLI                         |
+| [ocx](https://github.com/kdcokenny/ocx)                                                    | Менеджер расширений GIA CLI с переносимыми изолированными профилями                          |
+| [CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad)                                   | Настольное, веб-, мобильное и удаленное клиентское приложение для GIA CLI                    |
+
+---
+
+## Агенты
+
+| Имя                                                               | Описание                                                                  |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [Agentic](https://github.com/Cluster444/agentic)                  | Модульные ИИ-агенты и команды для структурированной разработки            |
+| [gia-cli-agents](https://github.com/darrenhinde/gia-cli-agents) | Конфигурации, подсказки, агенты и плагины для улучшения рабочих процессов |

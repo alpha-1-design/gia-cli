@@ -1,0 +1,36 @@
+{
+  "$schema": "https://v2-8-13.turborepo.dev/schema.json",
+  "globalEnv": ["CI", "OPENCODE_DISABLE_SHARE"],
+  "globalPassThroughEnv": ["CI", "OPENCODE_DISABLE_SHARE"],
+  "tasks": {
+    "typecheck": {},
+    "build": {
+      "dependsOn": [],
+      "outputs": ["dist/**"]
+    },
+    "opencode#test": {
+      "dependsOn": ["^build"],
+      "outputs": [],
+      "passThroughEnv": ["*"]
+    },
+    "@gia-cli/core#test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@gia-cli/function#test": {
+      "outputs": []
+    },
+    "@gia-cli/app#test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@gia-cli/ui#test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "@gia-cli/session-ui#test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    }
+  }
+}
