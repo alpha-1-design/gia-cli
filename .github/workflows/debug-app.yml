@@ -1,6 +1,9 @@
 name: debug-app
 
-on: workflow_dispatch
+on:
+  push:
+    paths:
+      - ".github/workflows/debug-app.yml"
 
 jobs:
   debug:
