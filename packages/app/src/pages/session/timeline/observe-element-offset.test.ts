@@ -15,7 +15,7 @@ test("matches only the scroll element or an ancestor containing it", () => {
   expect(mutationNodesContainElement([child, sibling], viewport)).toBe(false)
 })
 
-test("reports a divergent native offset once and ignores equal offsets and unrelated mutations", async () => {
+test("ignores unrelated mutations", async () => {
   const route = document.createElement("section")
   const viewport = document.createElement("div")
   const unrelated = document.createElement("div")
@@ -43,11 +43,33 @@ test("reports a divergent native offset once and ignores equal offsets and unrel
   await frames(2)
   expect(calls).toEqual([])
 
+  cleanup?.()
   route.remove()
+})
+
+// happy-dom delivers only the first MutationObserver callback reliably, so the reconnect
+// assertions run in a fresh observer.
+test("reports a divergent native offset on reconnect once", async () => {
+  const route = document.createElement("section")
+  const viewport = document.createElement("div")
+  route.append(viewport)
   document.body.append(route)
-  await new Promise((resolve) => setTimeout(resolve, 0))
-  await frames(3)
-  expect(calls).toEqual([[0, false]])
+  const instance = {
+    scrollElement: viewport,
+    targetWindow: window,
+    scrollOffset: 79_400,
+    options: {
+      horizontal: false,
+      isRtl: false,
+      isScrollingResetDelay: 0,
+      useScrollendEvent: false,
+    },
+  } as unknown as Virtualizer<HTMLDivElement, HTMLDivElement>
+  const calls: [number, boolean][] = []
+  const cleanup = observeElementOffsetReconnectAware(instance, (offset, isScrolling) => {
+    calls.push([offset, isScrolling])
+    instance.scrollOffset = offset
+  })
 
   route.remove()
   document.body.append(route)
