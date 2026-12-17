@@ -1134,8 +1134,8 @@ export const dict = {
   "desktop.wsl.error.installDistro": "Jakelun asentaminen epäonnistui: {{distro}}",
   "desktop.wsl.error.installOpencode": "GIA CLIn asennus epäonnistui",
   "desktop.wsl.error.alreadyAdded": "{{distro}} on jo lisätty",
-  "desktop.wsl.error.giaCliMissing": "opencodea ei ole asennettu tähän jakeluun",
-  "desktop.wsl.error.opencodeCannotRun": "opencode on asennettu, mutta sitä ei voitu suorittaa",
+  "desktop.wsl.error.giaCliMissing": "GIA CLI:ää ei ole asennettu tähän jakeluun",
+  "desktop.wsl.error.opencodeCannotRun": "GIA CLI on asennettu, mutta sitä ei voitu suorittaa",
   "desktop.wsl.error.opencodeNotInstalled": "GIA CLIa ei ole asennettu jakeluun {{distro}}",
   "desktop.wsl.error.updateVersion":
     "GIA CLIn päivitys valmistui, mutta {{distro}} ilmoittaa yhä version {{installed}}; odotettu versio on {{expected}}",

@@ -79,7 +79,7 @@ export const dict = {
   "desktop.wsl.error.installOpencode": "GIA CLI gurmak şowsuz",
   "desktop.wsl.error.alreadyAdded": "{{distro}} eýýäm goşuldy",
   "desktop.wsl.error.giaCliMissing": "açyk kod bu distroda gurlanok",
-  "desktop.wsl.error.opencodeCannotRun": "opencode guruldy, ýöne işledip bilmedi",
+  "desktop.wsl.error.opencodeCannotRun": "GIA CLI guruldy, ýöne işledip bilmedi",
   "desktop.wsl.error.opencodeNotInstalled": "GIA CLI {{distro}} gurulmady",
   "desktop.wsl.error.updateVersion":
     "GIA CLI täzelenmesi gutardy, ýöne {{distro}} henizem {{installed}} habar berýär; garaşylýan {{expected}}",

@@ -41,7 +41,7 @@ const en = {
   "header.sectionNavLabel": "Data sections",
   "header.githubAria": "Star GIA CLI on GitHub",
   "header.github": "GitHub",
-  "header.tryGIA CLI": "Try GIA CLI",
+  "header.tryGiaCli": "Try GIA CLI",
   "header.openNav": "Open navigation",
   "header.closeNav": "Close navigation",
   "theme.groupLabel": "Theme",

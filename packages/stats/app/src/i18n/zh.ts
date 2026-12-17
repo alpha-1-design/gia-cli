@@ -24,7 +24,7 @@ export const dict = {
   "header.sectionNavLabel": "数据分区",
   "header.githubAria": "在 GitHub 上为 GIA CLI 加星",
   "header.github": "GitHub",
-  "header.tryGIA CLI": "试用 GIA CLI",
+  "header.tryGiaCli": "试用 GIA CLI",
   "header.openNav": "打开导航",
   "header.closeNav": "关闭导航",
   "theme.groupLabel": "主题",

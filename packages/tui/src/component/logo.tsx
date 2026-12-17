@@ -1,61 +1,44 @@
-import { RGBA, TextAttributes } from "@opentui/core"
-import { For, type JSX } from "solid-js"
-import { tint, useTheme } from "../context/theme"
-import { logo } from "../logo"
+import { RGBA } from "@opentui/core"
+import { For } from "solid-js"
+import { useTheme } from "../context/theme"
+import { logo, logoCellRows, logoPalette, type LogoRgb } from "../logo"
+
+function rgba(color: LogoRgb) {
+  return RGBA.fromInts(color[0], color[1], color[2])
+}
 
 export function Logo() {
-  const { theme } = useTheme()
+  const { mode } = useTheme()
 
-  const renderLine = (line: string, fg: RGBA, bold: boolean): JSX.Element[] => {
-    const shadow = tint(theme.background, fg, 0.25)
-    const attrs = bold ? TextAttributes.BOLD : undefined
-    return Array.from(line).map((char) => {
-      if (char === "_") {
-        return (
-          <text fg={fg} bg={shadow} attributes={attrs} selectable={false}>
-            {" "}
-          </text>
-        )
-      }
-      if (char === "^") {
-        return (
-          <text fg={fg} bg={shadow} attributes={attrs} selectable={false}>
-            ▀
-          </text>
-        )
-      }
-      if (char === "~") {
-        return (
-          <text fg={shadow} attributes={attrs} selectable={false}>
-            ▀
-          </text>
-        )
-      }
-      if (char === ",") {
-        return (
-          <text fg={shadow} attributes={attrs} selectable={false}>
-            ▄
-          </text>
-        )
-      }
-      return (
-        <text fg={fg} attributes={attrs} selectable={false}>
-          {char}
-        </text>
-      )
-    })
-  }
+  const rows = () =>
+    logoCellRows(logoPalette[mode()]).map((row) =>
+      row.map((cell) => ({
+        char: cell.char,
+        fg: rgba(cell.fg),
+        bg: cell.bg ? rgba(cell.bg) : undefined,
+      })),
+    )
+
+  const subtitle = () => rgba(logoPalette[mode()].subtitle)
 
   return (
-    <box>
-      <For each={logo.left}>
-        {(line, index) => (
-          <box flexDirection="row" gap={1}>
-            <box flexDirection="row">{renderLine(line, theme.textMuted, false)}</box>
-            <box flexDirection="row">{renderLine(logo.right[index()], theme.text, true)}</box>
+    <box alignItems="center">
+      <For each={rows()}>
+        {(row) => (
+          <box flexDirection="row">
+            <For each={row}>
+              {(cell) => (
+                <text fg={cell.fg} bg={cell.bg} selectable={false}>
+                  {cell.char}
+                </text>
+              )}
+            </For>
           </box>
         )}
       </For>
+      <text fg={subtitle()} selectable={false}>
+        {logo.subtitle}
+      </text>
     </box>
   )
 }

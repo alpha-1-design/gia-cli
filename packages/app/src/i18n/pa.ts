@@ -81,8 +81,8 @@ export const dict = {
   "desktop.wsl.error.installDistro": "ڈسٹرو انسٹال نئیں ہو سکیا: {{distro}}",
   "desktop.wsl.error.installOpencode": "GIA CLI دی تنصیب ناکام ہو گئی",
   "desktop.wsl.error.alreadyAdded": "{{distro}} پہلے ای شامل اے",
-  "desktop.wsl.error.giaCliMissing": "اس ڈسٹرو وچ opencode انسٹال نئیں اے",
-  "desktop.wsl.error.opencodeCannotRun": "opencode انسٹال اے پر چل نئیں سکیا",
+  "desktop.wsl.error.giaCliMissing": "اس ڈسٹرو وچ GIA CLI انسٹال نئیں اے",
+  "desktop.wsl.error.opencodeCannotRun": "GIA CLI انسٹال اے پر چل نئیں سکیا",
   "desktop.wsl.error.opencodeNotInstalled": "{{distro}} وچ GIA CLI انسٹال نئیں اے",
   "desktop.wsl.error.updateVersion":
     "GIA CLI دی اپ ڈیٹ پوری ہو گئی پر {{distro}} ہلے وی {{installed}} دس رہیا اے؛ {{expected}} چاہیدا سی",

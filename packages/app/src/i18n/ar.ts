@@ -81,8 +81,8 @@ export const dict = {
   "desktop.wsl.error.installDistro": "فشل تثبيت التوزيعة: {{distro}}",
   "desktop.wsl.error.installOpencode": "فشل تثبيت GIA CLI",
   "desktop.wsl.error.alreadyAdded": "تمت إضافة {{distro}} بالفعل",
-  "desktop.wsl.error.giaCliMissing": "opencode غير مثبت في هذه التوزيعة",
-  "desktop.wsl.error.opencodeCannotRun": "opencode مثبت، لكن تعذر تشغيله",
+  "desktop.wsl.error.giaCliMissing": "GIA CLI غير مثبت في هذه التوزيعة",
+  "desktop.wsl.error.opencodeCannotRun": "GIA CLI مثبت، لكن تعذر تشغيله",
   "desktop.wsl.error.opencodeNotInstalled": "GIA CLI غير مثبت في {{distro}}",
   "desktop.wsl.error.updateVersion":
     "اكتمل تحديث GIA CLI، لكن {{distro}} ما زالت تعرض الإصدار {{installed}}؛ الإصدار المتوقع هو {{expected}}",

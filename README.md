@@ -1,11 +1,9 @@
 <p align="center">
-  <a href="https://opencode.ai">
-    <picture>
-      <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="GIA CLI logo">
-    </picture>
-  </a>
+  <picture>
+    <source srcset="packages/web/src/assets/logo-dark.svg" media="(prefers-color-scheme: dark)">
+    <source srcset="packages/web/src/assets/logo-light.svg" media="(prefers-color-scheme: light)">
+    <img src="packages/web/src/assets/logo-light.svg" alt="GIA CLI logo" width="420">
+  </picture>
 </p>
 <p align="center">The open source AI coding agent.</p>
 <p align="center">
@@ -39,7 +37,23 @@
   <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-[![GIA CLI Terminal UI](packages/web/src/assets/lander/screenshot.png)](https://opencode.ai)
+## Screenshots
+
+GIA CLI home screen in the dark theme:
+
+![GIA CLI home screen, dark theme](terminal-tui.png)
+
+GIA CLI home screen in the light theme:
+
+![GIA CLI home screen, light theme](terminal-tui-light.png)
+
+`gia-cli --help` with the GIA CLI wordmark:
+
+![GIA CLI help output](terminal-help.png)
+
+GIA CLI docs website:
+
+![GIA CLI docs website](website.png)
 
 ---
 
@@ -126,7 +140,7 @@ If you are working on a project that's related to GIA CLI and is using "opencode
 
 ### Credits
 
-GIA CLI is built on top of [opencode](https://github.com/sst/opencode) (MIT License), an open-source AI coding agent by SST. We're deeply grateful for their work — the terminal agent, tool loop, and architecture come from opencode, with GIA's layer (providers, skills, Neura memory, terminal integration) added on top. opencode's original MIT copyright notice is retained in the [LICENSE](./LICENSE).
+GIA CLI is built on top of [opencode](https://github.com/sst/opencode) (MIT License), an open-source AI coding agent by SST. We're deeply grateful for their work — the terminal agent, tool loop, and architecture come from opencode, with the GIA CLI name, look, and packaging added on top. opencode's original MIT copyright notice is retained in the [LICENSE](./LICENSE).
 
 ---
 

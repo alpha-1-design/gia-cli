@@ -78,8 +78,8 @@ export const dict = {
   "desktop.wsl.error.installDistro": "distro ကို ထည့်သွင်းရန် မအောင်မြင်ပါ- {{distro}}",
   "desktop.wsl.error.installOpencode": "GIA CLI ထည့်သွင်းခြင်း မအောင်မြင်ပါ။",
   "desktop.wsl.error.alreadyAdded": "{{distro}} ကို ထည့်သွင်းပြီးဖြစ်သည်။",
-  "desktop.wsl.error.giaCliMissing": "opencode ကို ဤ distro တွင် ထည့်သွင်းမထားပါ။",
-  "desktop.wsl.error.opencodeCannotRun": "opencode ကို ထည့်သွင်းထားသော်လည်း မလည်ပတ်နိုင်ပါ။",
+  "desktop.wsl.error.giaCliMissing": "GIA CLI ကို ဤ distro တွင် ထည့်သွင်းမထားပါ။",
+  "desktop.wsl.error.opencodeCannotRun": "GIA CLI ကို ထည့်သွင်းထားသော်လည်း မလည်ပတ်နိုင်ပါ။",
   "desktop.wsl.error.opencodeNotInstalled": "GIA CLI ကို {{distro}} တွင် ထည့်သွင်းမထားပါ။",
   "desktop.wsl.error.updateVersion":
     "GIA CLI အပ်ဒိတ် ပြီးဆုံးသွားသော်လည်း {{distro}} သည် {{installed}} မှ ဆက်လက်တင်ပြနေပါသည်။ {{expected}} မျှော်လင့်ထားသည်။",

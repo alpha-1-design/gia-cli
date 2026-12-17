@@ -161,7 +161,7 @@ const RECORDED_SCENARIOS = [
   {
     id: "opencode-proxy",
     name: "GIA CLI proxy",
-    providerID: ProviderV2.ID.gia-cli,
+    providerID: ProviderV2.ID.opencode,
     modelID: "gpt-5.2-codex",
     cassette: "session/native-zen-tool-loop",
     protocol: "openai-responses",
@@ -169,7 +169,7 @@ const RECORDED_SCENARIOS = [
     canRecord: () => Boolean(process.env.GIA_CLI_RECORD_CONSOLE_TOKEN && process.env.GIA_CLI_RECORD_ZEN_ORG_ID),
     config: (model) =>
       providerConfig({
-        providerID: ProviderV2.ID.gia-cli,
+        providerID: ProviderV2.ID.opencode,
         name: "GIA CLI Zen",
         env: ["GIA_CLI_CONSOLE_TOKEN"],
         npm: "@ai-sdk/openai-compatible",

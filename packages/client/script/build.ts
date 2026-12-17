@@ -13,8 +13,8 @@ await Effect.runPromise(
         emitPromise(contract, {
           outputTypes: {
             "events.subscribe": {
-              name: "GiaEventEncoded",
-              import: 'import type { GiaEventEncoded } from "@gia-cli/protocol/groups/event"',
+              name: "OpenCodeEventEncoded",
+              import: 'import type { OpenCodeEventEncoded } from "@gia-cli/protocol/groups/event"',
             },
           },
         }),

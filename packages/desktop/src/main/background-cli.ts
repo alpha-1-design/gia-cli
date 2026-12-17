@@ -121,5 +121,5 @@ function endpoint(url: string | undefined) {
 }
 
 function executableName() {
-  return process.platform === "win32" ? "gia-cli-cli.exe" : "gia-cli-cli"
+  return process.platform === "win32" ? "opencode-cli.exe" : "opencode-cli"
 }

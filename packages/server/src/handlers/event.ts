@@ -1,5 +1,5 @@
 import { EventV2 } from "@gia-cli/core/event"
-import { GiaEvent } from "@gia-cli/protocol/groups/event"
+import { OpenCodeEvent } from "@gia-cli/protocol/groups/event"
 import { Effect, Schema, Stream } from "effect"
 import { HttpServerResponse } from "effect/unstable/http"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
@@ -13,7 +13,7 @@ function eventData(data: unknown): Sse.Event {
     _tag: "Event",
     event: "message",
     id: undefined,
-    data: JSON.stringify(Schema.encodeUnknownSync(GiaEvent)(data)),
+    data: JSON.stringify(Schema.encodeUnknownSync(OpenCodeEvent)(data)),
   }
 }
 

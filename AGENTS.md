@@ -1,6 +1,42 @@
+## Repository Overview
+
+GIA CLI is a Bun monorepo (Bun 1.3.14, TypeScript, Effect) forked from opencode. It is an AI coding agent with a TUI, a web app, a desktop app, and a headless server.
+
+Main packages under `packages/`:
+
+- `schema`: Shared public records and schemas (no Effect runtime, no database, no native modules).
+- `protocol`: HTTP path, payload, error, and stream definitions built on Schema.
+- `core`: Domain behavior, Session V2 runtime, providers, tools, and database (Drizzle + SQLite).
+- `server`: Concrete `HttpApi`, middleware, handlers, and domain adaptation.
+- `client`: Generated Promise client (root, zero Effect) and Effect client (`/effect`). Never edit generated folders by hand.
+- `sdk-next`: Scoped in-process host (embedded client) built on Client, Core, and Server.
+- `sdk/js`: Legacy JavaScript SDK. Regenerate with `./packages/sdk/js/script/build.ts`.
+- `opencode` (package name `gia-cli`): Main CLI entrypoint, server bootstrap, and commands.
+- `tui`: Terminal UI (SolidJS + opentui).
+- `app`, `desktop`, `web`, `ui`, `session-ui`: Web UI, Electron desktop wrapper, website, and shared UI components.
+- `llm`, `plugin`, `codemode`, `httpapi-codegen`, `http-recorder`, `script`: Supporting libraries and tooling.
+- `console`, `stats`, `enterprise`, `slack`, `function`, `identity`, `containers`: Cloud services and integrations.
+
+## Commands
+
+- Install dependencies (required after a restore): `bun install`.
+- Run the dev CLI: `bun dev` (runs `packages/opencode` in the current project). `bun dev <dir>` runs it in another directory.
+- Typecheck one package: `bun typecheck` from that package directory (for example `packages/opencode`). Root `bun typecheck` runs Turbo across packages.
+- Test one package: `bun test` from that package directory. Do not run tests from the repo root.
+- Lint: `bun lint` from the repo root (oxlint).
+- Formatting: Prettier with no semicolons and printWidth 120.
+
+## Dependency Direction
+
+Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk-next` composes Client, Core, and Server.
+
+## SDK and Code Generation
+
 - To regenerate the legacy JavaScript SDK, run `./packages/sdk/js/script/build.ts`.
 - After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit `src/generated` or `src/generated-effect` directly.
-- Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk-next` composes Client, Core, and Server.
+
+## Git
+
 - The default branch in this repo is `dev`.
 - Local `main` ref may not exist; use `dev` or `origin/dev` for diffs.
 

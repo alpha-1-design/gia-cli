@@ -78,8 +78,8 @@ export const dict = {
   "desktop.wsl.error.installDistro": "Насб кардани distro иҷро нашуд: {{distro}}",
   "desktop.wsl.error.installOpencode": "GIA CLI насб карда нашуд",
   "desktop.wsl.error.alreadyAdded": "{{distro}} аллакай илова карда шудааст",
-  "desktop.wsl.error.giaCliMissing": "opencode дар ин паҳнкунӣ насб нашудааст",
-  "desktop.wsl.error.opencodeCannotRun": "opencode насб шудааст, аммо иҷро карда натавонист",
+  "desktop.wsl.error.giaCliMissing": "GIA CLI дар ин паҳнкунӣ насб нашудааст",
+  "desktop.wsl.error.opencodeCannotRun": "GIA CLI насб шудааст, аммо иҷро карда натавонист",
   "desktop.wsl.error.opencodeNotInstalled": "GIA CLI дар {{distro}} насб нашудааст",
   "desktop.wsl.error.updateVersion":
     "GIA CLI навсозӣ анҷом ёфт, аммо {{distro}} то ҳол гузориш медиҳад {{installed}}; интизорӣ {{expected}}",
