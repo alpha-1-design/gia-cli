@@ -11,16 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - uses: ./.github/actions/setup-bun
-      - name: Run app tests
+      - name: Run tests
         run: |
-          cd packages/app
           set +e
-          bun run test:unit > /tmp/unit.log 2>&1
-          u=$?
-          bun run test:browser > /tmp/browser.log 2>&1
-          b=$?
-          echo "unit=$u browser=$b"
-          cat /tmp/unit.log /tmp/browser.log | grep -E "^\(fail\)|error: |Expected|Received|fail$|exited|Test" | head -30 | while IFS= read -r line; do
+          GITHUB_ACTIONS=false bun turbo test > /tmp/test.log 2>&1
+          code=$?
+          echo "exit=$code"
+          grep -E "^\(fail\)|error: |Expected|Received|Failed:|command .* exited|timed out" /tmp/test.log | head -40 | while IFS= read -r line; do
             echo "::error::${line//%/%%}"
           done
-          test $u -eq 0 && test $b -eq 0
+          exit $code
