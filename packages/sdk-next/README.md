@@ -5,10 +5,10 @@ Effect-native scoped GIA CLI host for in-process applications. This transitional
 The SDK executes Server's assembled HTTP router in memory. It opens no listener and performs no network I/O, while preserving the same routing, middleware, handlers, codecs, and errors as the network client.
 
 ```ts
-import { GIA CLI } from "@gia-cli/sdk-next"
+import { OpenCode } from "@gia-cli/sdk-next"
 
-const gia-cli = yield * GIA CLI.create()
-const session = yield * gia-cli.sessions.get({ sessionID })
+const opencode = yield* OpenCode.create()
+const session = yield* opencode.sessions.get({ sessionID })
 ```
 
 It also exports `Tool` and exposes local-only `tools.register(...)`, replacing the former `@gia-cli/core/public` facade. Registration uses Core's host-level `ApplicationTools` service shared by the host's Locations; each Location retains its own `ToolRegistry` for overlay, lookup, and settlement. Closing the owning Effect Scope releases router resources, location services, fibers, and scoped tool registrations.
@@ -19,11 +19,11 @@ The same constructor is available as a service Layer:
 
 ```ts
 const program = Effect.gen(function* () {
-  const gia-cli = yield* GIA CLI.Service
-  return yield* gia-cli.sessions.get({ sessionID })
+  const opencode = yield* OpenCode.Service
+  return yield* opencode.sessions.get({ sessionID })
 })
 
-yield * program.pipe(Effect.provide(GIA CLI.layer))
+yield* program.pipe(Effect.provide(OpenCode.layer))
 ```
 
-`GIA CLI.layer` adapts `GIA CLI.create()` for dependency injection; it does not define another host implementation.
+`OpenCode.layer` adapts `OpenCode.create()` for dependency injection; it does not define another host implementation.

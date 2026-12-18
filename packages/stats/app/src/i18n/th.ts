@@ -24,7 +24,7 @@ export const dict = {
   "header.sectionNavLabel": "ส่วนข้อมูล",
   "header.githubAria": "กดดาว GIA CLI บน GitHub",
   "header.github": "GitHub",
-  "header.tryGIA CLI": "ลองใช้ GIA CLI",
+  "header.tryGiaCli": "ลองใช้ GIA CLI",
   "header.openNav": "เปิดการนำทาง",
   "header.closeNav": "ปิดการนำทาง",
   "theme.groupLabel": "ธีม",

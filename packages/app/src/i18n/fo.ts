@@ -77,8 +77,8 @@ export const dict = {
   "desktop.wsl.error.installDistro": "Tað eydnaðist ikki at seta distro upp: {{distro}}",
   "desktop.wsl.error.installOpencode": "GIA CLI uppsetingin miseydnaðist",
   "desktop.wsl.error.alreadyAdded": "{{distro}} er longu lagt afturat .",
-  "desktop.wsl.error.giaCliMissing": "opencode er ikki sett upp í hesi distro",
-  "desktop.wsl.error.opencodeCannotRun": "opencode er sett upp men kundi ikki koyra",
+  "desktop.wsl.error.giaCliMissing": "GIA CLI er ikki sett upp í hesi distro",
+  "desktop.wsl.error.opencodeCannotRun": "GIA CLI er sett upp men kundi ikki koyra",
   "desktop.wsl.error.opencodeNotInstalled": "GIA CLI er ikki sett upp í {{distro}}",
   "desktop.wsl.error.updateVersion":
     "GIA CLI dagføring liðug men {{distro}} greiðir enn frá {{installed}}; væntað {{expected}}.",

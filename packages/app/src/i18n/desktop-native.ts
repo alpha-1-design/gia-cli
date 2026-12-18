@@ -304,8 +304,8 @@ export const DESKTOP_NATIVE_ENGLISH = {
   "desktop.wsl.error.installDistro": "Failed to install distro: {{distro}}",
   "desktop.wsl.error.installOpencode": "GIA CLI installation failed",
   "desktop.wsl.error.alreadyAdded": "{{distro}} is already added",
-  "desktop.wsl.error.giaCliMissing": "opencode is not installed in this distro",
-  "desktop.wsl.error.opencodeCannotRun": "opencode is installed but could not run",
+  "desktop.wsl.error.giaCliMissing": "GIA CLI is not installed in this distro",
+  "desktop.wsl.error.opencodeCannotRun": "GIA CLI is installed but could not run",
   "desktop.wsl.error.opencodeNotInstalled": "GIA CLI is not installed in {{distro}}",
   "desktop.wsl.error.updateVersion":
     "GIA CLI update finished but {{distro}} still reports {{installed}}; expected {{expected}}",

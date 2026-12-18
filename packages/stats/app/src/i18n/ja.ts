@@ -24,7 +24,7 @@ export const dict = {
   "header.sectionNavLabel": "データセクション",
   "header.githubAria": "GitHubでGIA CLIにスターを付ける",
   "header.github": "GitHub",
-  "header.tryGIA CLI": "GIA CLIを試す",
+  "header.tryGiaCli": "GIA CLIを試す",
   "header.openNav": "ナビゲーションを開く",
   "header.closeNav": "ナビゲーションを閉じる",
   "theme.groupLabel": "テーマ",

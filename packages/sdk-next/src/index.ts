@@ -1,4 +1,4 @@
-export * as GIA CLI from "./opencode"
+export * as OpenCode from "./opencode"
 export * as Tool from "./tool"
 
 export { ClientError } from "@gia-cli/client/effect"
@@ -14,4 +14,4 @@ export {
   SessionInput,
   SessionMessage,
 } from "@gia-cli/client/effect"
-export type { GiaEvent } from "@gia-cli/client/effect"
+export type { OpenCodeEvent } from "@gia-cli/client/effect"

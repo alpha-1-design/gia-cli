@@ -1,4 +1,4 @@
-import type { GiaEventEncoded } from "@gia-cli/protocol/groups/event"
+import type { OpenCodeEventEncoded } from "@gia-cli/protocol/groups/event"
 
 export type JsonValue =
   | null
@@ -2538,7 +2538,7 @@ export type SkillsListOutput = {
   }>
 }
 
-export type EventsSubscribeOutput = GiaEventEncoded
+export type EventsSubscribeOutput = OpenCodeEventEncoded
 
 export type PtysListInput = {
   readonly location?: {

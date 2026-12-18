@@ -1,6 +1,6 @@
 {
   "name": "@gia-cli/console-function",
-  "version": "1.18.23",
+  "version": "0.1.0",
   "$schema": "https://json.schemastore.org/package.json",
   "private": true,
   "type": "module",

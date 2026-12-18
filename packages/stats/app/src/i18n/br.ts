@@ -22,7 +22,7 @@ export const dict = {
   "header.sectionNavLabel": "Seções de dados",
   "header.githubAria": "Dar estrela ao GIA CLI no GitHub",
   "header.github": "GitHub",
-  "header.tryGIA CLI": "Experimente o GIA CLI",
+  "header.tryGiaCli": "Experimente o GIA CLI",
   "header.openNav": "Abrir navegação",
   "header.closeNav": "Fechar navegação",
   "theme.groupLabel": "Tema",

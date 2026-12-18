@@ -1,9 +1,9 @@
 // @ts-nocheck
 
-import { GIA CLI } from "@gia-cli/core"
+import { OpenCode } from "@gia-cli/core"
 import { ReadTool } from "@gia-cli/core/tools"
 
-const opencode = GIA CLI.make({})
+const opencode = OpenCode.make({})
 
 opencode.tool.add(ReadTool)
 

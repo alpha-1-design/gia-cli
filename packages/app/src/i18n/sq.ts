@@ -78,8 +78,8 @@ export const dict = {
   "desktop.wsl.error.installDistro": "Instalimi i shpërndarjes dështoi: {{distro}}",
   "desktop.wsl.error.installOpencode": "Instalimi i GIA CLI dështoi",
   "desktop.wsl.error.alreadyAdded": "{{distro}} është shtuar tashmë",
-  "desktop.wsl.error.giaCliMissing": "Opencode nuk është i instaluar në këtë shpërndarje",
-  "desktop.wsl.error.opencodeCannotRun": "Opencode është instaluar por nuk mund të ekzekutohet",
+  "desktop.wsl.error.giaCliMissing": "GIA CLI nuk është i instaluar në këtë shpërndarje",
+  "desktop.wsl.error.opencodeCannotRun": "GIA CLI është instaluar por nuk mund të ekzekutohet",
   "desktop.wsl.error.opencodeNotInstalled": "GIA CLI nuk është i instaluar në {{distro}}",
   "desktop.wsl.error.updateVersion":
     "Përditësimi i GIA CLI përfundoi, por {{distro}} ende raporton {{installed}}; pritet {{expected}}",

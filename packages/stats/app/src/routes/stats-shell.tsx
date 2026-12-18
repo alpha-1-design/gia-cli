@@ -134,7 +134,7 @@ export function Header(props: { githubStars: string; links?: readonly HeaderLink
             <span>[{props.githubStars}]</span>
           </a>
           <a data-slot="header-button" data-variant="contrast" href="https://github.com/alpha-1-design/gia-cli">
-            <strong>{i18n.t("header.tryGIA CLI")}</strong>
+            <strong>{i18n.t("header.tryGiaCli")}</strong>
           </a>
           <button
             data-slot="menu-button"

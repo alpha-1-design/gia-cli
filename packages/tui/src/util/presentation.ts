@@ -1,28 +1,30 @@
-const logo = {
-  left: ["              ", "█▀▀▀ _██_ █▀▀█", "█_^█ _██_ █_^█", "▀▀▀▀ _██_ ▀▀▀▄"],
-  right: ["      ▄       ", "█▀▀▀ █___ _██_", "█___ █___ _██_", "▀▀▀▀ ▀▀▀▀ _██_"],
-}
+import { logoCellRows, logoPalette, type LogoRgb } from "../logo"
 
 const reset = "\x1b[0m"
 const bold = "\x1b[1m"
 const dim = "\x1b[90m"
 
+const tones = logoPalette.dark
+const rows = logoCellRows(tones)
+
+function fg(color: LogoRgb) {
+  return `\x1b[38;2;${color[0]};${color[1]};${color[2]}m`
+}
+
+function bg(color: LogoRgb) {
+  return `\x1b[48;2;${color[0]};${color[1]};${color[2]}m`
+}
+
 function wordmark(pad = "") {
-  const draw = (line: string, fg: string, shadow: string, bg: string) =>
-    [...line]
-      .map((char) => {
-        if (char === "_") return `${bg} ${reset}`
-        if (char === "^") return `${fg}${bg}▀${reset}`
-        if (char === "~") return `${shadow}▀${reset}`
-        if (char === " ") return " "
-        return `${fg}${char}${reset}`
+  return rows.map((row) => {
+    const cells = row
+      .map((cell) => {
+        if (cell.char === " ") return " "
+        if (cell.bg) return `${fg(cell.fg)}${bg(cell.bg)}${cell.char}${reset}`
+        return `${fg(cell.fg)}${cell.char}${reset}`
       })
       .join("")
-
-  return logo.left.map((line, index) => {
-    const left = draw(line, dim, "\x1b[38;5;235m", "\x1b[48;5;235m")
-    const right = draw(logo.right[index] ?? "", reset, "\x1b[38;5;238m", "\x1b[48;5;238m")
-    return `${pad}${left} ${right}`
+    return pad + cells
   })
 }
 

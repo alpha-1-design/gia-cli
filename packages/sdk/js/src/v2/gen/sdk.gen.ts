@@ -1353,9 +1353,9 @@ export class Global extends HeyApiClient {
   }
 
   /**
-   * Upgrade opencode
+   * Upgrade gia-cli
    *
-   * Upgrade opencode to the specified version.
+   * Upgrade gia-cli to the specified version.
    */
   public upgrade<ThrowOnError extends boolean = false>(
     parameters?: {

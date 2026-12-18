@@ -16,10 +16,10 @@ The Promise root remains structural and has no Core or Effect runtime dependency
 Effect consumers construct canonical decoded inputs:
 
 ```ts
-import { AbsolutePath, Location, GIA CLI, Prompt } from "@gia-cli/client/effect"
+import { AbsolutePath, Location, OpenCode, Prompt } from "@gia-cli/client/effect"
 
-const client = yield * GIA CLI.make({ baseUrl: "https://gia-cli.example" })
-yield *
+const client = yield* OpenCode.make({ baseUrl: "https://gia-cli.example" })
+yield*
   client.sessions.create({
     location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
   })
